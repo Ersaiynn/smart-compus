@@ -26,7 +26,7 @@ describe('canBook', () => {
   it('T03: 720-720 zero duration -> false (AC1)', () => {
     const fixture = createDefaultFixture();
     const result = canBook({ ...fixture, start: 720, end: 720 });
-    expectNotAvailable(result);
+    expect(result.status).toBe('invalid_time');
   });
 
   it('T04: 750-720 reversed interval -> false (AC1)', () => {
@@ -50,7 +50,7 @@ describe('canBook', () => {
   it('T07: 720-841 121 min duration -> false (AC2)', () => {
     const fixture = createDefaultFixture();
     const result = canBook({ ...fixture, start: 720, end: 841 });
-    expectNotAvailable(result);
+    expect(result.status).toBe('invalid_duration');
   });
 
   it('T08: 570-600 touching before existing booking -> true (AC4)', () => {
@@ -173,4 +173,18 @@ describe('canBook', () => {
     expect(end - start).toBe(30);
     expect(end - start).toBeLessThanOrEqual(120);
   });
+  it.each([NaN, Infinity, -Infinity, 660.5])(
+  'rejects invalid start time: %s',
+  (start) => {
+    const result = canBook({
+      start,
+      end: 720,
+      now: 450,
+      blocked: false,
+      bookings: [],
+    });
+
+    expect(result.status).toBe('invalid_time');
+  }
+);
 });
