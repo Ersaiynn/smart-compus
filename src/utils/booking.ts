@@ -39,6 +39,12 @@ export function fmt(min: number): string {
 
 export function canBook(input: CanBookInput): CanBookResult {
   const { start, end, now, blocked, bookings } = input;
+  if (![start, end, now].every(Number.isInteger)) {
+  return {
+    status: 'invalid_time',
+    message: 'Time values must be valid whole minutes.',
+  };
+}
 
   if (start < 0 || end > MINUTES_PER_DAY || start >= end) {
     return {
