@@ -20,7 +20,7 @@ describe('canBook', () => {
   it('T02: 540-570 starts at now -> false (AC1)', () => {
     const fixture = createDefaultFixture();
     const result = canBook({ ...fixture, start: 540, end: 570 });
-    expectNotAvailable(result);
+    expect(result.status).toBe('past_slot');
   });
 
   it('T03: 720-720 zero duration -> false (AC1)', () => {
