@@ -1,0 +1,32 @@
+# Practice #13 — Evidence Matrix (review snapshot)
+
+**Project:** Smart Campus Room Availability Checker  
+**Repository:** https://github.com/Ersaiynn/smart-compus  
+**Date:** 1 December 2026  
+**Prepared by:** Taizhan Zhantemir (24B032044), AI Review & Agent Manager  
+**Class:** Tuesday, 13:00–16:00
+
+| Evidence | Reference / observed result | Status |
+|---|---|---|
+| Baseline commit | [6dab035](https://github.com/Ersaiynn/smart-compus/commit/6dab035) — chore: improve gitignore rules | Observed in local Git log |
+| Issue #1 | Improve duration feedback; `444e897` references #1 | Issue page, owner and acceptance criteria still to be verified |
+| Issue #2 | Regression test for 121 minutes | Actual issue URL, owner and acceptance criteria still to be verified |
+| Feature branch | `fix/duration-feedback` | Observed in local Git log |
+| Implementation commit | [444e897](https://github.com/Ersaiynn/smart-compus/commit/444e897) — fix: improve duration validation feedback (#1) | Observed |
+| Reviewed feature snapshot | [5d37fc6](https://github.com/Ersaiynn/smart-compus/commit/5d37fc6) — Update booking.ts | Observed; not asserted to be final merge commit |
+| Diff | `git diff 6dab035 5d37fc6`; only `src/utils/booking.ts` changed | Verified from supplied diff |
+| Baseline tests | 49/49, Vitest; 2.32 s | Student-run screenshot |
+| Feature tests | 49/49, Vitest; 1.25 s; typecheck, lint with warning, build 4.45 s | Student-run screenshots |
+| AI review | `docs/ai_review.md`: security, performance, testing; confirmed missing message assertion | Prepared; QA follow-up needed |
+| Background-agent safeguards | `docs/background_agent_plan.md` | Prepared; hypothetical, no agent execution claimed |
+| Regression-test commit | Not yet supplied | Pending QA confirmation |
+| Pull request number / description | Not yet supplied | Pending |
+| Human reviewer / comments / author responses | Not yet supplied | Pending |
+| Human approval and latest checks | Not yet supplied | Pending |
+| Final merge commit and issue closure | Not yet supplied | Pending — do not mark merged without evidence |
+| Live demo | https://smart-campus-room-av-92km.bolt.host (README) | URL observed; current deployment not verified |
+| Team members and contributions | Author, QA / Human Reviewer, AI Review & Agent Manager; collect actual names, IDs and contribution links | Remaining team details pending |
+
+## Merge gate
+
+At the reviewed snapshot, the existing suite passes but the 121-minute message assertion is missing. Do not treat the review as human approval. Obtain the issue and PR URLs, new regression-test evidence, actual reviewer comments and author responses, final approval, final history and issue closure. If checks fail or independent approval is absent, leave the PR open and document NO MERGE. Update this matrix with actual references before final submission.
