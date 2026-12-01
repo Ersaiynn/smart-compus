@@ -54,18 +54,18 @@ export function canBook(input: CanBookInput): CanBookResult {
   }
 
   if (end - start > MAX_DURATION) {
-    return {
-      status: 'invalid_duration',
-      message: 'Booking duration cannot exceed 120 minutes.',
-    };
-  }
-
+  return {
+    status: 'invalid_duration',
+    message: `Requested duration is ${end - start} minutes. Maximum allowed duration is ${MAX_DURATION} minutes. Please reduce your booking duration.`,
+  };
+}
+  
   if (start <= now) {
-    return {
-      status: 'past_slot',
-      message: 'Start time must be strictly after the current time.',
-    };
-  }
+  return {
+    status: 'past_slot',
+    message: 'Start time must be strictly after the current time.',
+  };
+}
 
   if (blocked) {
     const blockedSlots = Array.isArray(blocked) ? blocked : [{ start, end }];
