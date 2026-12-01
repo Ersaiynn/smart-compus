@@ -63,7 +63,7 @@ export function canBook(input: CanBookInput): CanBookResult {
   if (start <= now) {
     return {
       status: 'past_slot',
-      message: 'Start time must be strictly after the current time.',
+      message: `Requested duration is ${end - start} minutes. Maximum allowed duration is ${MAX_DURATION} minutes. Please reduce your booking duration.`,
     };
   }
 
